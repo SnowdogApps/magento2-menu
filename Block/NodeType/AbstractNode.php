@@ -151,6 +151,16 @@ abstract class AbstractNode extends Template implements NodeTypeInterface
     }
 
     /**
+     * Get custom template folders checked when the custom template is missing in the node type folder
+     *
+     * @return string[]
+     */
+    public function getCustomTemplateFallbackFolders(): array
+    {
+        return [];
+    }
+
+    /**
      * @return string
      */
     protected function _toHtml()

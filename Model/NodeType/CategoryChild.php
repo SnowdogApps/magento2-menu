@@ -6,7 +6,6 @@ namespace Snowdog\Menu\Model\NodeType;
 
 use Magento\Framework\Profiler;
 use Snowdog\Menu\Model\Menu\Node\Image\File as NodeImage;
-use Snowdog\Menu\Model\NodeType\AbstractNode;
 use Snowdog\Menu\Model\TemplateResolver;
 
 class CategoryChild extends AbstractNode
@@ -41,7 +40,7 @@ class CategoryChild extends AbstractNode
         $data = [
             'snowMenuNodeCustomTemplates' => [
                 'defaultTemplate' => 'category_child',
-                'options' => $this->templateResolver->getCustomTemplateOptions('category_child'),
+                'options' => $this->getNodeTemplateOptions(),
                 'message' => __('Template not found'),
             ],
             'snowMenuSubmenuCustomTemplates' => [
@@ -54,6 +53,34 @@ class CategoryChild extends AbstractNode
         $this->profiler->stop(__METHOD__);
 
         return $data;
+    }
+
+    /**
+     * Get category_child templates plus legacy category templates not overridden by a category_child one
+     *
+     * @return array
+     */
+    private function getNodeTemplateOptions(): array
+    {
+        $options = $this->templateResolver->getCustomTemplateOptions('category_child');
+        $optionIds = array_column($options, 'id');
+        $categoryOptions = array_slice(
+            $this->templateResolver->getCustomTemplateOptions('category'),
+            1
+        );
+
+        foreach ($categoryOptions as $option) {
+            if (in_array($option['id'], $optionIds, true)) {
+                continue;
+            }
+
+            $options[] = [
+                'label' => (string) __('%1 (category template)', $option['id']),
+                'id' => $option['id'],
+            ];
+        }
+
+        return $options;
     }
 
     /**
