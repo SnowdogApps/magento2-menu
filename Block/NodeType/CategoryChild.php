@@ -79,6 +79,18 @@ class CategoryChild extends Category
     }
 
     /**
+     * Fall back to category custom templates, used by category_child nodes before they had their own folder
+     *
+     * @return string[]
+     */
+    public function getCustomTemplateFallbackFolders(): array
+    {
+        return [
+            'menu/custom/category/'
+        ];
+    }
+
+    /**
      * @return \Magento\Framework\Phrase
      */
     public function getLabel()

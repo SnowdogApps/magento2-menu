@@ -5,9 +5,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 
-## [Unreleased]
+## [2.30.0] - 2026-11-30
 ### Fixed
 - Custom URL field keeping the previous node type's content after changing a node's type (SMM-59)
+### Added
+- Custom templates for the Category Child node type, loaded from `menu/custom/category_child/` (SMM-83)
+- Category Child nodes fall back to `menu/custom/category/` templates, keeping nodes saved with category templates working (SMM-83)
 ### Updated
 - Bump minimatch from 3.1.2 to 3.1.5 ([#395](https://github.com/SnowdogApps/magento2-menu/pull/395))
 - Bump lodash from 4.17.21 to 4.17.23 ([#390](https://github.com/SnowdogApps/magento2-menu/pull/390))
