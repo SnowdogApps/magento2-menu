@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 
 ## [Unreleased]
+### Added
+- Custom templates for the Category Child node type, loaded from `menu/custom/category_child/` (SMM-83)
+- Category Child nodes fall back to `menu/custom/category/` templates, keeping nodes saved with category templates working (SMM-83)
 ### Fixed
 - Hyvä footer menu compatibility with Alpine CSP and cached menu HTML (SMM-58)
 - Mobile top menu remaining visible in Hyvä Checkout (SMM-58)
