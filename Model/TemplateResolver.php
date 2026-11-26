@@ -97,11 +97,7 @@ class TemplateResolver
 
         $templateArr = explode('::', $template);
         if ($block->getCustomTemplate()) {
-            $newTemplate = $menuId
-                . DIRECTORY_SEPARATOR
-                . $block->getCustomTemplateFolder()
-                . $block->getCustomTemplate()
-                . '.phtml';
+            $newTemplate = $this->resolveCustomTemplate($block, $menuId);
         } elseif (isset($templateArr[1])) {
             $newTemplate = $templateArr[0] . '::' . $menuId . DIRECTORY_SEPARATOR . $templateArr[1];
         } else {
@@ -113,6 +109,40 @@ class TemplateResolver
         }
 
         return $this->setTemplateMap($menuId, $newTemplate, $template, $nodeId);
+    }
+
+    /**
+     * Resolve the node custom template path, checking the node type folder first and then its fallback folders
+     *
+     * @param Template $block
+     * @param string $menuId
+     * @return string
+     */
+    private function resolveCustomTemplate($block, $menuId): string
+    {
+        $folders = [$block->getCustomTemplateFolder()];
+
+        if (method_exists($block, 'getCustomTemplateFallbackFolders')) {
+            $folders = array_merge($folders, $block->getCustomTemplateFallbackFolders());
+        }
+
+        $candidates = [];
+
+        foreach ($folders as $folder) {
+            $candidates[] = $menuId
+                . DIRECTORY_SEPARATOR
+                . $folder
+                . $block->getCustomTemplate()
+                . '.phtml';
+        }
+
+        foreach ($candidates as $candidate) {
+            if ($this->validator->isValid($block->getTemplateFile($candidate))) {
+                return $candidate;
+            }
+        }
+
+        return $candidates[0];
     }
 
     /**
