@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [2.30.0] - 2026-11-30
 ### Fixed
 - Custom URL field keeping the previous node type's content after changing a node's type (SMM-59)
+- Setting the title after autocomplete selection now checks it its empty first ([#384](https://github.com/SnowdogApps/magento2-menu/pull/384))
 ### Added
 - Custom templates for the Category Child node type, loaded from `menu/custom/category_child/` (SMM-83)
 - Category Child nodes fall back to `menu/custom/category/` templates, keeping nodes saved with category templates working (SMM-83)
