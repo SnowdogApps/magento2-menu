@@ -242,21 +242,7 @@ class SaveRequestProcessor
             $nodeObject->setImage($nodeData[NodeInterface::IMAGE]);
         }
 
-        $imageWidth = $nodeData[NodeInterface::IMAGE_WIDTH] ?? null;
-        $imageHeight = $nodeData[self::REQUEST_IMAGE_HEIGHT] ?? $nodeData[NodeInterface::IMAGE_HEIGHT] ?? null;
-
-        if (empty($imageWidth) || empty($imageHeight)) {
-            try {
-                $imageSize = $this->nodeImageFile->getImageSize($nodeData[NodeInterface::IMAGE]);
-            } catch (\Exception $e) {
-                $imageSize = null;
-            }
-
-            if (!empty($imageSize)) {
-                $imageWidth = !empty($imageWidth) ? $imageWidth : $imageSize[0];
-                $imageHeight = !empty($imageHeight) ? $imageHeight : $imageSize[1];
-            }
-        }
+        [$imageWidth, $imageHeight] = $this->resolveImageDimensions($nodeData);
 
         if (!empty($imageWidth)) {
             $nodeObject->setImageWidth($imageWidth);
@@ -265,6 +251,39 @@ class SaveRequestProcessor
         if (!empty($imageHeight)) {
             $nodeObject->setImageHeight($imageHeight);
         }
+    }
+
+    /**
+     * Resolve node image width and height.
+     *
+     * Submitted values take precedence; the image's natural size is used only to fill a missing value.
+     *
+     * @param array $nodeData
+     * @return array [width, height]
+     */
+    private function resolveImageDimensions(array $nodeData): array
+    {
+        $imageWidth = $nodeData[NodeInterface::IMAGE_WIDTH] ?? null;
+        $imageHeight = $nodeData[self::REQUEST_IMAGE_HEIGHT] ?? $nodeData[NodeInterface::IMAGE_HEIGHT] ?? null;
+
+        if (!empty($imageWidth) && !empty($imageHeight)) {
+            return [$imageWidth, $imageHeight];
+        }
+
+        try {
+            $imageSize = $this->nodeImageFile->getImageSize($nodeData[NodeInterface::IMAGE]);
+        } catch (\Exception $e) {
+            $imageSize = null;
+        }
+
+        if (empty($imageSize)) {
+            return [$imageWidth, $imageHeight];
+        }
+
+        return [
+            !empty($imageWidth) ? $imageWidth : $imageSize[0],
+            !empty($imageHeight) ? $imageHeight : $imageSize[1],
+        ];
     }
 
     /**
