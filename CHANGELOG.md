@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Removed
 - Frontend console log (SMM-46)
 - Unused variables from phtml files ([#357](https://github.com/SnowdogApps/magento2-menu/pull/357))
+### Fixed
+- Node image height resetting to the image's natural height on save (SMM-102) ([#432](https://github.com/SnowdogApps/magento2-menu/pull/432))
 
 ## [2.28.0] - 2025-03-25
 ### Added
