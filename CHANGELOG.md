@@ -4,17 +4,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-
-## [2.30.0] - 2026-12-7
+## [Unreleased]
+### Added
+- Image Upload for Cms Page link (SMM-47) ([#367](https://github.com/SnowdogApps/magento2-menu/pull/367))
 ### Fixed
-- Custom URL field keeping the previous node type's content after changing a node's type (SMM-59)
-- Setting the title after autocomplete selection now checks it its empty first ([#384](https://github.com/SnowdogApps/magento2-menu/pull/384))
-
+- Relative custom URL breaks when Magento store code is included in URLs (SMM-60) ([#380](https://github.com/SnowdogApps/magento2-menu/pull/380))
+- Setting the title after autocomplete selection now checks it its empty first (SMM-61) ([#384](https://github.com/SnowdogApps/magento2-menu/pull/384))
+- Compatibility error with Hyva Theme 1.4 + Tailwind CSS 4 (SMM-64) ([#414](https://github.com/SnowdogApps/magento2-menu/pull/414))
+- Custom URL field keeping the previous node type's content after changing a node's type (SMM-59) ([#420](https://github.com/SnowdogApps/magento2-menu/pull/420))
 ### Updated
-- Bump minimatch from 3.1.2 to 3.1.5 ([#395](https://github.com/SnowdogApps/magento2-menu/pull/395))
-- Bump lodash from 4.17.21 to 4.17.23 ([#390](https://github.com/SnowdogApps/magento2-menu/pull/390))
+- Bump js-yaml from 4.1.0 to 4.1.1 (SMM-91) ([#387](https://github.com/SnowdogApps/magento2-menu/pull/387))
+- Bump lodash from 4.17.21 to 4.17.23 (SMM-80) ([#390](https://github.com/SnowdogApps/magento2-menu/pull/390))
+- Bump minimatch from 3.1.2 to 3.1.5 (SMM-82) ([#395](https://github.com/SnowdogApps/magento2-menu/pull/395))
+- Bump flatted from 3.2.2 to 3.4.2 (SMM-93) ([#400](https://github.com/SnowdogApps/magento2-menu/pull/400))
 - Bump lodash from 4.17.23 to 4.18.1 ([#404](https://github.com/SnowdogApps/magento2-menu/pull/404))
-- Bump js-yaml from 4.1.0 to 4.1.1 ([#387](https://github.com/SnowdogApps/magento2-menu/pull/387))
+- Bump js-yaml from 4.1.1 to 4.3.2 (SMM-91) ([#419](https://github.com/SnowdogApps/magento2-menu/pull/419))
 ### Removed
 - Frontend console log (SMM-46)
 - Unused variables from phtml files ([#357](https://github.com/SnowdogApps/magento2-menu/pull/357))
