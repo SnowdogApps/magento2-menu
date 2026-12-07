@@ -18,6 +18,16 @@ use Snowdog\Menu\Service\Menu\Nodes as MenuNodes;
 class SaveRequestProcessor
 {
     /**
+     * Request payload key for the image height.
+     *
+     * The admin node editor sends the height as "image_height", while the DB column
+     * (and NodeInterface::IMAGE_HEIGHT) is historically spelled "image_heigth".
+     *
+     * @var string
+     */
+    private const REQUEST_IMAGE_HEIGHT = 'image_height';
+
+    /**
      * @var ManagerInterface
      */
     private $messageManager;
@@ -232,30 +242,48 @@ class SaveRequestProcessor
             $nodeObject->setImage($nodeData[NodeInterface::IMAGE]);
         }
 
-        if (empty($nodeData[NodeInterface::IMAGE_WIDTH])
-            || empty($nodeData[NodeInterface::IMAGE_HEIGHT])
-        ) {
-            try {
-                $imageSize = $this->nodeImageFile->getImageSize($nodeData[NodeInterface::IMAGE]);
-            } catch (\Exception $e) {
-                $imageSize = null;
-            }
+        [$imageWidth, $imageHeight] = $this->resolveImageDimensions($nodeData);
 
-            if (!empty($imageSize)) {
-                $nodeObject
-                    ->setImageWidth(
-                        !empty($nodeData[NodeInterface::IMAGE_WIDTH])
-                            ? $nodeData[NodeInterface::IMAGE_WIDTH]
-                            : $imageSize[0]
-                    );
-                $nodeObject
-                    ->setImageHeight(
-                        !empty($nodeData[NodeInterface::IMAGE_HEIGHT])
-                            ? $nodeData[NodeInterface::IMAGE_HEIGHT]
-                            : $imageSize[1]
-                    );
-            }
+        if (!empty($imageWidth)) {
+            $nodeObject->setImageWidth($imageWidth);
         }
+
+        if (!empty($imageHeight)) {
+            $nodeObject->setImageHeight($imageHeight);
+        }
+    }
+
+    /**
+     * Resolve node image width and height.
+     *
+     * Submitted values take precedence; the image's natural size is used only to fill a missing value.
+     *
+     * @param array $nodeData
+     * @return array [width, height]
+     */
+    private function resolveImageDimensions(array $nodeData): array
+    {
+        $imageWidth = $nodeData[NodeInterface::IMAGE_WIDTH] ?? null;
+        $imageHeight = $nodeData[self::REQUEST_IMAGE_HEIGHT] ?? $nodeData[NodeInterface::IMAGE_HEIGHT] ?? null;
+
+        if (!empty($imageWidth) && !empty($imageHeight)) {
+            return [$imageWidth, $imageHeight];
+        }
+
+        try {
+            $imageSize = $this->nodeImageFile->getImageSize($nodeData[NodeInterface::IMAGE]);
+        } catch (\Exception $e) {
+            $imageSize = null;
+        }
+
+        if (empty($imageSize)) {
+            return [$imageWidth, $imageHeight];
+        }
+
+        return [
+            !empty($imageWidth) ? $imageWidth : $imageSize[0],
+            !empty($imageHeight) ? $imageHeight : $imageSize[1],
+        ];
     }
 
     /**
